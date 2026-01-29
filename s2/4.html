@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let bookName=prompt("Nhập tên sách")
+        let username=prompt("Nhập tên người dùng")
+        let love=prompt("Nhập mức độ yêu thích(1-5)")
+        if (love==5||love==4){
+            console.log("Đây là cuốn sách yêu thích của bạn, hãy đọc ngay!");
+            
+        }else if(love==3){
+            console.log("Sách này khá ổn, có thể mượn");
+            
+        }else if(love==2||love==1){
+            console.log("Sách này bạn có thể cân nhắc mượn lại sau");
+            
+        }else{
+            console.log("Vui lòng nhập số hợp lệ");
+            
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let username = prompt("Mời nhập tên người dùng");
+        let role = prompt("Nhập vai trò người dùng(admin/student/guest)");
+        let account_balance = prompt("Nhập số dư tài khoản ngân hàng");
+        let card_status = prompt("Nhập thẻ trong thư viện");
+        let date = Number(prompt("Nhập số ngày quá hạn trả sách"))
+        let roleText="";
+        let roleMessage="";
+        let money="";
+        switch (role.toLowerCase()) {
+            case "admin":
+                roleText="Admin"
+                roleMessage="Chào admin, bạn có quyền truy cập hệ thống";
+                break;
+            case "student":
+                roleText="Student"
+                roleMessage="Chào sinh viên, bạn có thể mượn sách";
+                break
+            case "guest":
+                roleText="Guest"
+                roleMessage="Chào khách, bạn có thể đọc";
+                break;
+            default:
+                roleText="Không hợp lệ"
+                roleMessage="Vai trò không hợp lệ";
+                break;
+        }
+        let check=username!=null &&(role=="admin"||role=="student" )&& account_balance>0&& card_status=="true";
+        let borrow=check? "ĐƯỢC PHÉP MƯỢN SÁCH":"KHONG ĐƯỢC PHÉP MƯỢN";
+        let returnStatus="";
+        if(date==0){
+            returnStatus="Cảm ơn bạn đã đúng hạn"
+        }else{
+            returnStatus=`Quá hạn ${date} ngày`;
+
+        }if(date>=1 && date<=5){
+            money=date*5000;
+        }else if(date>5 && date<=10){
+            money=date*10000;            
+        }else if(date>10){
+            money=200000
+        }
+        console.log("--- HỆ THỐNG MƯỢN TRẢ ---");
+        console.log("Người dùng: ",username.toUpperCase());
+        console.log("Quyền hạn: ",roleMessage);
+        console.log("Kết quả mượn: ",borrow);
+        console.log("Trình trạng trả sách: ", returnStatus);
+        console.log("Tiền phạt: ",money,"VNĐ");
+        
+        
+        
+        
+    </script>
+</body>
+
+</html>

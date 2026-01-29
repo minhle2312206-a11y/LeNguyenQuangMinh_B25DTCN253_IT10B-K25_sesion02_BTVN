@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let fullName=prompt("Nhập tên của bạn");
+        let author=prompt("Nhập tên tác giả");
+        let birth=Number(prompt("Nhập năm sản xuất"));
+        let currentYear= new Date().getFullYear();
+        if(birth===currentYear){
+            console.log("Đây là sách mới!");
+        }else if(currentYear-birth<=5){
+            console.log("Sách khá mới");
+        }else{
+            console.log("Sách đã cũ");
+        }
+    </script>
+</body>
+</html>
